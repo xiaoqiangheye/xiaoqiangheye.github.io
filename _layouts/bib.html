@@ -5,7 +5,15 @@
         <!-- Entry bib key -->
         <div id="{{entry.key}}" class="col-sm-12">
         <!-- Title -->
-        <div class="title">{{entry.title}}</div>
+        <div class="title">
+        {%- if entry.abbr -%}
+          {%- if site.data.venues[entry.abbr] -%}
+            [<a href="{{site.data.venues[entry.abbr].url}}">{{entry.abbr}}</a>]
+          {%- else -%}
+            [{{entry.abbr}}]
+          {%- endif %}
+        {% endif -%}
+        {{entry.title}}</div>
         <!-- Author -->
         <div class="author">
         {% assign author_array_size = entry.author_array | size %}
